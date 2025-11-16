@@ -1,0 +1,85 @@
+<div class="editor-container">
+  <div class="toolbar">
+    <!-- Text Style -->
+    <button (click)="executeCommand('bold')" title="Bold">
+      <i class="fas fa-bold"></i>
+    </button>
+    <button (click)="executeCommand('italic')" title="Italic">
+      <i class="fas fa-italic"></i>
+    </button>
+    <button (click)="executeCommand('underline')" title="Underline">
+      <i class="fas fa-underline"></i>
+    </button>
+    <button (click)="executeCommand('strikeThrough')" title="Strikethrough">
+      <i class="fas fa-strikethrough"></i>
+    </button>
+    <button (click)="executeCommand('superscript')" title="Superscript">
+      <i class="fas fa-superscript"></i>
+    </button>
+    <button (click)="executeCommand('subscript')" title="Subscript">
+      <i class="fas fa-subscript"></i>
+    </button>
+
+    <!-- Font Selection -->
+    <select (change)="setFont($any($event.target).value)" title="Font Family" [disabled]="isLoadingFonts">
+      <option *ngIf="isLoadingFonts" value="">Loading fonts...</option>
+      <option *ngFor="let font of fonts" [value]="font.family" [style.font-family]="font.family">{{font.name}}</option>
+    </select>
+
+    <!-- Font Size -->
+    <select (change)="setFontSize($any($event.target).value)" title="Font Size">
+      <option *ngFor="let size of fontSizes" [value]="size">{{size}}</option>
+    </select>
+
+    <!-- Colors -->
+    <select (change)="setColor($any($event.target).value)" title="Text Color">
+      <option *ngFor="let color of colors" [value]="color" [style.color]="color">Color</option>
+    </select>
+    <select (change)="setBackgroundColor($any($event.target).value)" title="Background Color">
+      <option *ngFor="let color of colors" [value]="color" [style.background-color]="color">Background</option>
+    </select>
+
+    <!-- Alignment -->
+    <button (click)="executeCommand('justifyLeft')" title="Align Left">
+      <i class="fas fa-align-left"></i>
+    </button>
+    <button (click)="executeCommand('justifyCenter')" title="Align Center">
+      <i class="fas fa-align-center"></i>
+    </button>
+    <button (click)="executeCommand('justifyRight')" title="Align Right">
+      <i class="fas fa-align-right"></i>
+    </button>
+
+    <!-- Indentation -->
+    <button (click)="executeCommand('outdent')" title="Decrease Indent">
+      <i class="fas fa-outdent"></i>
+    </button>
+    <button (click)="executeCommand('indent')" title="Increase Indent">
+      <i class="fas fa-indent"></i>
+    </button>
+
+    <!-- Lists -->
+    <button (click)="executeCommand('insertUnorderedList')" title="Bullet List">
+      <i class="fas fa-list-ul"></i>
+    </button>
+    <button (click)="executeCommand('insertOrderedList')" title="Numbered List">
+      <i class="fas fa-list-ol"></i>
+    </button>
+
+    <!-- Block Formatting -->
+    <button (click)="executeCommand('formatBlock', 'p')" title="Paragraph">
+      <i class="fas fa-paragraph"></i>
+    </button>
+    <button (click)="executeCommand('formatBlock', 'blockquote')" title="Blockquote">
+      <i class="fas fa-quote-right"></i>
+    </button>
+  </div>
+
+  <div 
+    #editor
+    class="editor-content"
+    contenteditable="true"
+    (keydown)="handleTab($event)"
+    spellcheck="true">
+  </div>
+</div> 
